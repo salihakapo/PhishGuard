@@ -1,0 +1,14 @@
+# Core data handling
+pandas
+numpy
+
+# Visualization
+matplotlib
+seaborn
+
+# Machine learning and preprocessing
+scikit-learn
+
+# Notebook environment (%store magic and interactive execution)
+jupyter
+ipykernel
