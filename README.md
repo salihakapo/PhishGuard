@@ -53,9 +53,9 @@ Run the notebooks in numerical order:
 
 1. **01 – Data Exploration:** Loads the dataset and examines its structure, data quality, target distribution, feature distributions, correlations, and duplicate records.
 
-2. **02 – Data Preprocessing:** Defines the feature matrix and target variable, identifies numerical and categorical features, creates a group-aware train-test split, and defines the preprocessing pipeline. A preprocessing validation is also performed using the training and test data.
+2. **02 – Data Preprocessing:** Defines the feature matrix and target variable, creates a connected-component group-aware train-test split using normalized domains, URLs, and feature signatures, performs training-only feature correlation analysis, evaluates a URL-structure-only model with group-aware cross-validation on the training partition, and defines and validates the preprocessing pipeline.
 
-3. **03 – Model Training:** Trains the Majority Class Baseline, Logistic Regression, and Decision Tree models. Performs group-aware cross-validation, Decision Tree hyperparameter tuning, and a label permutation test. Stores the final models and evaluation data.
+3. **03 – Model Training:** Trains the Majority Class Baseline, Logistic Regression, and Decision Tree models using the training partition. Performs group-aware cross-validation, Decision Tree hyperparameter tuning, and a label permutation test. Stores the fitted models and shared evaluation data for notebook 04.
 
 4. **04 – Model Evaluation:** Compares the trained models on the held-out test set using classification metrics, ROC curves, precision-recall curves, learning curves, and confusion matrices.
 
@@ -100,6 +100,7 @@ jupyter notebook
 - The project uses IPython `%store` to pass prepared datasets and trained models between notebooks.
 - If stored variables are unavailable, rerun the preceding notebook cells in order.
 - Do not create a second train-test split in notebooks 03 or 04. The group-aware split created in notebook 02 is the shared held-out split.
+- Feature-target correlation analysis used for model-development decisions is restricted to the training partition. General exploratory analysis remains in notebook 01.
 - The preprocessing pipeline is validated in notebook 02 and fitted within model pipelines in notebook 03 using training data only.
 - The test set is reserved for final evaluation. Cross-validation and hyperparameter tuning use the training set and its group identifiers.
 
@@ -122,6 +123,8 @@ Evaluation emphasizes phishing detection (class `0`) and includes:
 - ROC curves
 - Precision-recall curves
 - Learning curves
+- Class-based classification reports
+- False-positive and false-negative counts
 
 Group-aware stratified cross-validation is used during model development.
 
