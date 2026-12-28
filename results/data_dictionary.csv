@@ -1,0 +1,57 @@
+Variable,Description,Type,Unit / categories,Missing (%),Role
+FILENAME,Name of the source file of the record,text,235795 unique values,0.0,identifier (excluded)
+URL,Full URL string,text,235370 unique values,0.0,excluded (raw text / high cardinality)
+URLLength,Number of characters in the URL,numeric,13 to 6097,0.0,feature
+Domain,Domain part of the URL,text,220086 unique values,0.0,excluded (raw text / high cardinality)
+DomainLength,Number of characters in the domain,numeric,4 to 110,0.0,feature
+IsDomainIP,Domain is an IP address,binary,0 / 1,0.0,feature
+TLD,Top-level domain,categorical,695 categories,0.0,feature
+URLSimilarityIndex,Similarity of the URL to known legitimate URLs,numeric,0.1556 to 100,0.0,excluded (target-proxy risk)
+CharContinuationRate,Continuity of character sequences in the URL,numeric,0 to 1,0.0,feature
+TLDLegitimateProb,Probability of the TLD among legitimate websites,numeric,0 to 0.5229,0.0,excluded (target-proxy risk)
+URLCharProb,Mean probability of the URL characters in legitimate URLs,numeric,0.001083 to 0.09082,0.0,feature
+TLDLength,Number of characters in the TLD,numeric,2 to 13,0.0,feature
+NoOfSubDomain,Number of subdomains,numeric,0 to 10,0.0,feature
+HasObfuscation,URL contains obfuscated characters,binary,0 / 1,0.0,feature
+NoOfObfuscatedChar,Number of obfuscated characters,numeric,0 to 447,0.0,feature
+ObfuscationRatio,Obfuscated characters / URL length,numeric,0 to 0.348,0.0,feature
+NoOfLettersInURL,Number of letters in the URL,numeric,0 to 5191,0.0,feature
+LetterRatioInURL,Letters / URL length,numeric,0 to 0.926,0.0,feature
+NoOfDegitsInURL,Number of digits in the URL,numeric,0 to 2011,0.0,feature
+DegitRatioInURL,Digits / URL length,numeric,0 to 0.684,0.0,feature
+NoOfEqualsInURL,Number of '=' characters,numeric,0 to 176,0.0,feature
+NoOfQMarkInURL,Number of '?' characters,numeric,0 to 4,0.0,feature
+NoOfAmpersandInURL,Number of '&' characters,numeric,0 to 149,0.0,feature
+NoOfOtherSpecialCharsInURL,Number of other special characters,numeric,0 to 499,0.0,feature
+SpacialCharRatioInURL,Special characters / URL length,numeric,0 to 0.397,0.0,feature
+IsHTTPS,URL uses HTTPS,binary,0 / 1,0.0,feature
+LineOfCode,Lines in the page source,numeric,2 to 4.427e+05,0.0,feature
+LargestLineLength,Length of the longest source line,numeric,22 to 1.398e+07,0.0,feature
+HasTitle,Page has a title,binary,0 / 1,0.0,feature
+Title,Page title text,text,197874 unique values,0.0,excluded (raw text / high cardinality)
+DomainTitleMatchScore,Match score between domain and title,numeric,0 to 100,0.0,feature
+URLTitleMatchScore,Match score between URL and title,numeric,0 to 100,0.0,feature
+HasFavicon,Page has a favicon,binary,0 / 1,0.0,feature
+Robots,Site has a robots directive or file,binary,0 / 1,0.0,feature
+IsResponsive,Page is responsive,binary,0 / 1,0.0,feature
+NoOfURLRedirect,Redirect to another URL,binary,0 / 1,0.0,feature
+NoOfSelfRedirect,Redirect to the same site,binary,0 / 1,0.0,feature
+HasDescription,Page has a meta description,binary,0 / 1,0.0,feature
+NoOfPopup,Number of pop-ups,numeric,0 to 602,0.0,feature
+NoOfiFrame,Number of iframes,numeric,0 to 1602,0.0,feature
+HasExternalFormSubmit,Form submits to an external address,binary,0 / 1,0.0,feature
+HasSocialNet,Page links to social networks,binary,0 / 1,0.0,feature
+HasSubmitButton,Page has a submit button,binary,0 / 1,0.0,feature
+HasHiddenFields,Page has hidden form fields,binary,0 / 1,0.0,feature
+HasPasswordField,Page has a password field,binary,0 / 1,0.0,feature
+Bank,Page contains a bank-related keyword,binary,0 / 1,0.0,feature
+Pay,Page contains a payment-related keyword,binary,0 / 1,0.0,feature
+Crypto,Page contains a crypto-related keyword,binary,0 / 1,0.0,feature
+HasCopyrightInfo,Page has copyright information,binary,0 / 1,0.0,feature
+NoOfImage,Number of images,numeric,0 to 8956,0.0,feature
+NoOfCSS,Number of CSS files,numeric,0 to 3.582e+04,0.0,feature
+NoOfJS,Number of JavaScript files,numeric,0 to 6957,0.0,feature
+NoOfSelfRef,Number of links to the same site,numeric,0 to 2.74e+04,0.0,feature
+NoOfEmptyRef,Number of empty links,numeric,0 to 4887,0.0,feature
+NoOfExternalRef,Number of external links,numeric,0 to 2.752e+04,0.0,feature
+label,"Class: 0 = phishing, 1 = legitimate",binary,0 / 1,0.0,target
