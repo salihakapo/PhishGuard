@@ -1,140 +1,73 @@
-# PhishGuard
-## Machine Learning-Based Phishing URL Detection
+# PhishGuard — FEE308 Data Mining Project
 
-PhishGuard is a data-mining project that uses machine-learning models to distinguish phishing URLs from legitimate URLs using the PhiUSIIL Phishing URL (Website) Dataset.
+## Project
+Leakage-Aware Machine Learning for Phishing URL Detection using the PhiUSIIL Phishing URL dataset.
 
-**Research task:** classify a URL as phishing or legitimate.  
-**Target variable:** `label`  
-- `0` = phishing
-- `1` = legitimate
+**Author:** Saliha Kapo (25040102005)  
+**Group:** PhishGuard  
+**Course:** Data Mining (FEE308)
 
-The project treats phishing as the positive class when calculating phishing-specific metrics. In Notebook 05, the original labels are converted to `1 = phishing` for metric calculations.
+## Research question
+How accurately can URL- and webpage-derived features distinguish phishing URLs from legitimate URLs when high-risk target-proxy variables are excluded and related records are kept within the same data partition?
 
 ## Dataset
+- Source: UCI Machine Learning Repository — PhiUSIIL Phishing URL (Website)
+- URL: https://archive.ics.uci.edu/dataset/967/phiusil+phishing+url+dataset
+- Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+- Expected CSV filename: `PhiUSIIL_Phishing_URL_Dataset.csv`
+- Expected location: project root, because the notebooks currently load the CSV by filename from the working directory.
+- Original size: 235,795 rows and 56 columns.
+- Target: `label` — 0 = phishing, 1 = legitimate.
 
-This project uses the **PhiUSIIL Phishing URL (Website) Dataset** from the UCI Machine Learning Repository.
+Do not commit the dataset unless repository size and redistribution requirements have been checked. The report and project brief require attribution and clear instructions for obtaining the data.
 
-- **UCI dataset page:** https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset
-- **Dataset ID:** 967
-- **Records:** 235,795
-- **Columns in the supplied CSV:** 56
-- **Target:** `label`
-- **License:** Creative Commons Attribution 4.0 International (CC BY 4.0)
+## Notebook run order
+Run the notebooks in numerical order:
 
-Download the CSV from the UCI page and place it in the **project root** with this exact filename:
+1. `SalihaKapo_25040102005_PhishGuard_FEE308_1.ipynb` — initial inspection and exploratory data analysis.
+2. `SalihaKapo_25040102005_PhishGuard_FEE308_2.ipynb` — feature preparation, connected-component grouping, group-aware train/test split and preprocessing.
+3. `SalihaKapo_25040102005_PhishGuard_FEE308_3.ipynb` — leakage investigation, clean feature set, Logistic Regression and Decision Tree development.
+4. `SalihaKapo_25040102005_PhishGuard_FEE308_4.ipynb` — training-only group-aware cross-validation and out-of-fold diagnostics.
+5. `SalihaKapo_25040102005_PhishGuard_FEE308_5.ipynb` — mutual-information feature selection, model comparison, final test evaluation and environment capture.
 
-```text
-PhiUSIIL_Phishing_URL_Dataset.csv
-```
+The notebooks use IPython `%store` to pass prepared data and model objects between notebooks. Run them in order using the same Jupyter/IPython profile so stored variables are available.
 
-The notebooks read this filename directly from the project root.
+## Environment
+Notebook 05 records the following versions in its output:
+- Python: 3.15.1 (as shown in the notebook interface)
+- scikit-learn: 1.9.1
+- pandas: 3.1.1
+- NumPy: 2.5.5
 
-### Dataset citation
-
-Prasad, A. and Chandra, S., “PhiUSIIL Phishing URL (Website),” UCI Machine Learning Repository, 2024. [Online]. Available: https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset.
-
-The dataset is licensed under CC BY 4.0. Retain this attribution when redistributing or adapting the dataset.
-
-## Project structure
-
-The repository is organized around five numbered notebooks and the supporting result/figure folders:
-
-```text
-PhishGuard_Project/
-├── SalihaKapo_25040102005_PhishGuard_FEE308_Notebook01.ipynb
-├── SalihaKapo_25040102005_PhishGuard_FEE308_Notebook02.ipynb
-├── SalihaKapo_25040102005_PhishGuard_FEE308_Notebook03.ipynb
-├── SalihaKapo_25040102005_PhishGuard_FEE308_Notebook04.ipynb
-├── SalihaKapo_25040102005_PhishGuard_FEE308_Notebook05.ipynb
-├── PhiUSIIL_Phishing_URL_Dataset.csv   # obtain from UCI; see Dataset section
-├── requirements.txt
-├── README.md
-├── .gitignore
-├── figures/
-└── results/
-```
-
-The repository may also contain `data/` and `docs/` folders for supporting project materials. Keep the dataset filename and location consistent with the notebook code.
-
-## Notebook workflow
-
-Run the notebooks in numerical order, using the same project folder and Python environment:
-
-1. **Notebook 01 – Data Exploration:** loads the dataset and examines its structure, data quality, target distribution, feature distributions, correlations, and duplicate records.
-2. **Notebook 02 – Data Preprocessing:** prepares the feature matrix and target, creates the shared group-aware train/test split, examines training-only feature relationships, and defines/validates preprocessing.
-3. **Notebook 03 – Model Training:** fits the baseline and base models, performs group-aware cross-validation and Decision Tree hyperparameter tuning, runs a label-permutation check, and stores shared training/test objects for later notebooks.
-4. **Notebook 04 – Training-Only Model Diagnostics:** uses training data only. It reports group-aware cross-validation diagnostics, out-of-fold (OOF) ROC and precision-recall curves, learning curves, OOF confusion matrices, and training-only error summaries. **It does not load or evaluate the held-out test partition.**
-5. **Notebook 05 – Feature Selection, Ensemble Models and Final Comparison:** compares the dummy, base, and ensemble models; performs mutual-information feature selection within the model pipeline; reports feature importance and ablation/error analyses; and performs the project's final held-out test evaluation.
-
-### Evaluation protocol
-
-- The shared group-aware train/test split is created in Notebook 02 and reused by later notebooks; do not create a new split in later notebooks.
-- Cross-validation and hyperparameter tuning use the training partition and its group identifiers.
-- Preprocessing and feature selection are fitted within the relevant model pipelines/folds to avoid fitting those transformations on the held-out test data.
-- Notebook 04 is for training-only diagnostics. Its OOF results are not final test results; because model settings were selected using the training partition, these diagnostics may be somewhat optimistic.
-- The held-out test partition is reserved for the final evaluation in Notebook 05. Do not use its results to make further modelling or tuning decisions.
-
-## Setup
-
-Use **Python 3.11 or later**.
-
-Create and activate a virtual environment from the project root:
+Notebook 05 writes a `requirements.txt` file containing the exact package versions used during that run. After it has been generated, install dependencies with:
 
 ```bash
-python -m venv .venv
-```
-
-**Windows PowerShell:**
-
-```powershell
-.venv\\Scripts\\Activate.ps1
-```
-
-**macOS/Linux:**
-
-```bash
-source .venv/bin/activate
-```
-
-Install the pinned dependencies:
-
-```bash
-python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-Start Jupyter:
+## Main methodological choices
+- Exclude `FILENAME` as an identifier and raw high-cardinality text fields (`URL`, `Domain`, `Title`) from the tabular model matrix.
+- Remove `URLSimilarityIndex` and `TLDLegitimateProb` from the final model features because of target-proxy risk.
+- Build transitive groups from normalized domains, URL values and feature signatures.
+- Use a group-aware stratified 80/20 holdout split and five-fold group-aware CV.
+- Fit scaling, one-hot encoding and mutual-information selection inside model pipelines.
+- Select the final model using training-only CV; reserve the held-out test partition for final reporting.
 
-```bash
-jupyter notebook
-```
+## Important interpretation caveat
+The scores are unusually high. `IsHTTPS` is retained in the final 49-feature model even though all legitimate training examples use HTTPS. A training-only ablation reduces F1 from approximately 0.9998 to 0.9993, so the feature materially contributes to performance. This may reflect a dataset-specific collection or labelling regularity. Do not present the scores as proof of equivalent real-world performance; temporal and external validation are recommended.
 
-Open the notebooks from the project root so relative paths resolve correctly.
+The reported CV means are calculated on the same folds used for hyperparameter selection, so they may be mildly optimistic. The independent held-out test results are the primary final generalization check.
 
-## Reproducibility notes
+## Output folders
+- `figures/` — 17 named figures generated by the notebooks.
+- `results/` — model comparison, test indices, permutation importance, ablation and error-analysis CSV files.
 
-- Run each notebook from top to bottom.
-- Run notebooks 01–05 in numerical order in the same Python environment.
-- The notebooks use IPython `%store` to pass prepared data, group identifiers, and fitted model objects between notebooks. Run the earlier notebooks first in the same IPython/Jupyter environment so these stored objects are available.
-- If a notebook reports that a stored variable is missing, return to the notebook that creates it and run that notebook from top to bottom, then rerun the dependent notebook.
-- Keep the dataset at the project root with the exact filename shown above.
-- Random seeds are fixed in the modelling workflow for reproducibility.
-- `requirements.txt` records the package versions used for the project.
-
-## Models and evaluation
-
-The project includes:
-
-- **Dummy baseline:** Majority Class (`DummyClassifier`)
-- **Base models:** Logistic Regression and Decision Tree
-- **Ensemble models:** Random Forest and HistGradientBoosting
-
-The evaluation focuses on phishing detection and includes accuracy, precision, recall, F1-score, ROC-AUC, PR-AUC, cross-validation mean and standard deviation, confusion matrices, ROC/precision-recall curves, learning curves, feature importance, ablation analysis, and error analysis.
-
-## Limitations
-
-High scores on this dataset do not guarantee equivalent performance on URLs from different sources, domains, or time periods. The dataset may contain patterns specific to its collection process. Independent external and time-based testing would be useful to assess real-world generalization.
-
-## Presentation and submission
-
-The final project deliverables include the report (PDF), numbered notebooks, Python requirements, README, dataset or clear instructions for obtaining it, and the presentation video. The presentation video must be no longer than 10 minutes and uploaded to YouTube as public or unlisted. Include the repository and video links on the report cover page, and submit the required files to both GitHub and ALMS according to the course brief.
+## Required final submission checklist
+- [ ] Complete the second team member's name, student number, email and contribution.
+- [ ] Add the second member's distinct modelling/feature-selection path if this is a two-person team.
+- [ ] Verify the GitHub repository URL and permissions.
+- [ ] Add the completed PDF report.
+- [ ] Include `requirements.txt` and any required `.py` source files.
+- [ ] Include dataset attribution and reproducible download instructions.
+- [ ] Add the presentation video (`.mp4`, at most 10 minutes) and its public/unlisted YouTube link.
+- [ ] Upload the required single ZIP to ALMS as well as the GitHub repository.
