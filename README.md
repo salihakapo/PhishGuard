@@ -1,73 +1,73 @@
-# PhishGuard — FEE308 Data Mining Project
+# PhishGuard — FEE308 Data Mining Final Project
 
-## Project
-Leakage-Aware Machine Learning for Phishing URL Detection using the PhiUSIIL Phishing URL dataset.
+**Author:** Saliha Kapo (25040102005)
+**Course:** Data Mining (FEE308), Fall 2026
+**Project type:** Individual
 
-**Author:** Saliha Kapo (25040102005)  
-**Project Type:** Individual 
-**Course:** Data Mining (FEE308)
+Leakage-aware comparison of baseline, base and ensemble classifiers on the
+PhiUSIIL Phishing URL (Website) dataset.
 
 ## Research question
-How accurately can URL- and webpage-derived features distinguish phishing URLs from legitimate URLs when high-risk target-proxy variables are excluded and related records are kept within the same data partition?
+How accurately can URL- and webpage-derived features distinguish phishing URLs
+from legitimate URLs when high-risk target-proxy variables are excluded and
+related records are kept within the same data partition?
 
 ## Dataset
-- Source: UCI Machine Learning Repository — PhiUSIIL Phishing URL (Website)
-- URL: https://archive.ics.uci.edu/dataset/967/phiusil+phishing+url+dataset
+- Source: UCI Machine Learning Repository — PhiUSIIL Phishing URL (Website), id 967
+- URL: https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset
 - Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
-- Expected CSV filename: `PhiUSIIL_Phishing_URL_Dataset.csv`
-- Expected location: project root, because the notebooks currently load the CSV by filename from the working directory.
-- Original size: 235,795 rows and 56 columns.
-- Target: `label` — 0 = phishing, 1 = legitimate.
-
-Do not commit the dataset unless repository size and redistribution requirements have been checked. The report and project brief require attribution and clear instructions for obtaining the data.
+- Citation: Prasad, A. & Chandra, S. (2024). PhiUSIIL Phishing URL (Website) [Dataset].
+  UCI Machine Learning Repository. https://doi.org/10.1016/j.cose.2023.103545
+- Size: 235,795 rows, 56 columns; target `label` (0 = phishing, 1 = legitimate)
+- A copy of the CSV is stored in the repository root. Download the file from the
+  link above and place it in the project root as `PhiUSIIL_Phishing_URL_Dataset.csv`
+  if you need to obtain it again; the notebooks load it by that filename.
+- Original target encoding: `label` = 0 (phishing), 1 (legitimate).
+- For final model evaluation, the target was recoded as 1 (phishing), 0 (legitimate).
 
 ## Notebook run order
-Run the notebooks in numerical order:
+Run the notebooks in the same Jupyter/IPython profile, in numerical order.
+Notebooks 03–05 read objects that earlier notebooks stored with `%store`, so the
+order matters and `Restart & Run All` should be used from notebook 01.
 
-1. `SalihaKapo_25040102005_PhishGuard_FEE308_1.ipynb` — initial inspection and exploratory data analysis.
-2. `SalihaKapo_25040102005_PhishGuard_FEE308_2.ipynb` — feature preparation, connected-component grouping, group-aware train/test split and preprocessing.
-3. `SalihaKapo_25040102005_PhishGuard_FEE308_3.ipynb` — leakage investigation, clean feature set, Logistic Regression and Decision Tree development.
-4. `SalihaKapo_25040102005_PhishGuard_FEE308_4.ipynb` — training-only group-aware cross-validation and out-of-fold diagnostics.
-5. `SalihaKapo_25040102005_PhishGuard_FEE308_5.ipynb` — mutual-information feature selection, model comparison, final test evaluation and environment capture.
-
-The notebooks use IPython `%store` to pass prepared data and model objects between notebooks. Run them in order using the same Jupyter/IPython profile so stored variables are available.
+1. `SalihaKapo_25040102005_PhishGuard_FEE308_1.ipynb` — data inspection and exploratory analysis
+2. `SalihaKapo_25040102005_PhishGuard_FEE308_2.ipynb` — preparation, group construction, group-aware split, preprocessing pipeline
+3. `SalihaKapo_25040102005_PhishGuard_FEE308_3.ipynb` — leakage investigation, base models, decision-tree tuning
+4. `SalihaKapo_25040102005_PhishGuard_FEE308_4.ipynb` — training-only out-of-fold diagnostics
+5. `SalihaKapo_25040102005_PhishGuard_FEE308_5.ipynb` — mutual-information selection, model comparison, final test evaluation, environment capture
 
 ## Environment
-Notebook 05 records the following versions in its output:
-- Python: 3.15.1 (as shown in the notebook interface)
-- scikit-learn: 1.9.1
-- pandas: 3.1.1
-- NumPy: 2.5.5
-
-Notebook 05 writes a `requirements.txt` file containing the exact package versions used during that run. After it has been generated, install dependencies with:
-
-```bash
-python -m pip install -r requirements.txt
-```
+Notebook 05 writes `requirements.txt` with the exact versions of its run. The
+recorded environment is Python 3.15.1, scikit-learn 1.9.1, pandas 3.1.1,
+NumPy 2.5.5, SciPy 1.18.1, Matplotlib 3.11.2, seaborn 0.13.2.
+Every random source uses `random_state = 42`.
 
 ## Main methodological choices
-- Exclude `FILENAME` as an identifier and raw high-cardinality text fields (`URL`, `Domain`, `Title`) from the tabular model matrix.
-- Remove `URLSimilarityIndex` and `TLDLegitimateProb` from the final model features because of target-proxy risk.
-- Build transitive groups from normalized domains, URL values and feature signatures.
-- Use a group-aware stratified 80/20 holdout split and five-fold group-aware CV.
-- Fit scaling, one-hot encoding and mutual-information selection inside model pipelines.
-- Select the final model using training-only CV; reserve the held-out test partition for final reporting.
+- `FILENAME` excluded as an identifier; `URL`, `Domain` and `Title` excluded as raw
+  high-cardinality text.
+- `URLSimilarityIndex` and `TLDLegitimateProb` removed as target proxies.
+- Transitive groups built from normalized domains, URLs and feature signatures.
+- Group-aware stratified 80/20 holdout and five-fold group-aware cross-validation.
+- Scaling, one-hot encoding and mutual-information selection fitted inside pipelines.
+- Winner chosen by training-only CV F1; the held-out test partition read afterwards.
 
-## Important interpretation caveat
-The scores are unusually high. `IsHTTPS` is retained in the final 49-feature model even though all legitimate training examples use HTTPS. A training-only ablation reduces F1 from approximately 0.9998 to 0.9993, so the feature materially contributes to performance. This may reflect a dataset-specific collection or labelling regularity. Do not present the scores as proof of equivalent real-world performance; temporal and external validation are recommended.
+## Results
+HistGradientBoosting on all 49 predictors has the highest cross-validated F1
+(0.9998 ± 0.0001) and test F1 (0.9999), with four missed phishing URLs and one
+false alarm in 47,159 test rows. The dummy baseline scores 0.
 
-The reported CV means are calculated on the same folds used for hyperparameter selection, so they may be mildly optimistic. The independent held-out test results are the primary final generalization check.
+## Interpretation caveat
+Legitimate training URLs all use HTTPS, and the permutation-importance ranking
+puts `IsHTTPS` first. A training-only ablation reduces CV F1 from 0.9998 to
+0.9993, so the feature contributes materially. Treat the scores as performance on
+this benchmark split, not as a guarantee on live traffic.
 
-## Output folders
-- `figures/` — 17 named figures generated by the notebooks.
-- `results/` — model comparison, test indices, permutation importance, ablation and error-analysis CSV files.
+## Outputs
+- `figures/` — figures generated by the notebooks.
+- `results/` — model comparison, test indices, selected features, permutation
+  importance, ablation and error tables as CSV.
 
-## Required final submission checklist
-- [ ] Complete the second team member's name, student number, email and contribution.
-- [ ] Add the second member's distinct modelling/feature-selection path if this is a two-person team.
-- [ ] Verify the GitHub repository URL and permissions.
-- [ ] Add the completed PDF report.
-- [ ] Include `requirements.txt` and any required `.py` source files.
-- [ ] Include dataset attribution and reproducible download instructions.
-- [ ] Add the presentation video (`.mp4`, at most 10 minutes) and its public/unlisted YouTube link.
-- [ ] Upload the required single ZIP to ALMS as well as the GitHub repository.
+## Reproduction
+1. Create a virtual environment and run `pip install -r requirements.txt`.
+2. Place `PhiUSIIL_Phishing_URL_Dataset.csv` in the project root.
+3. Run notebooks 01 → 05 in order with `Restart & Run All`.
