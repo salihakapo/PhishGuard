@@ -4,7 +4,7 @@
 Leakage-Aware Machine Learning for Phishing URL Detection using the PhiUSIIL Phishing URL dataset.
 
 **Author:** Saliha Kapo (25040102005)  
-**Group:** PhishGuard  
+**Project Type:** Individual
 **Course:** Data Mining (FEE308)
 
 ## Research question
